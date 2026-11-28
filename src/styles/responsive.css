@@ -1,0 +1,117 @@
+/* ==========================================================================
+   LAUNCHPAD — RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .metric-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric-cell:nth-child(2) {
+    border-right: none;
+  }
+
+  .metric-cell:nth-child(1),
+  .metric-cell:nth-child(2) {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .grid-dashboard-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .app-main {
+    margin-left: 0 !important;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-width) !important;
+  }
+
+  .app-shell.mobile-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .app-shell.mobile-open .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(24, 24, 27, 0.4);
+    z-index: calc(var(--z-sidebar) - 1);
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .desktop-expand-btn,
+  .sidebar-collapse-btn {
+    display: none !important;
+  }
+
+  .top-header {
+    padding: 0 var(--space-4);
+  }
+
+  .app-content {
+    padding: var(--space-5) var(--space-4) var(--space-10);
+  }
+
+  .header-search,
+  .header-page-sep,
+  .header-page-subtitle {
+    display: none;
+  }
+
+  .grid-2,
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-rail {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .profile-rail-btn {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .metric-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-cell {
+    border-right: none !important;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .metric-cell:last-child {
+    border-bottom: none;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box {
+    max-width: 100%;
+    min-width: 100%;
+  }
+
+  .drawer-panel {
+    max-width: 100%;
+  }
+}
