@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { LaunchpadProvider, useLaunchpad } from './context/LaunchpadContext';
 import AppShell from './components/layout/AppShell';
 import DemoEntry from './pages/DemoEntry';
@@ -37,10 +37,10 @@ function AppRoutes() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <LaunchpadProvider>
         <AppRoutes />
       </LaunchpadProvider>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
