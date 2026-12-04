@@ -282,12 +282,49 @@ export default function DriveDetails() {
             </div>
 
             <div>
-              <h3 style={{ fontSize: 'var(--text-sm)', fontWeight: 700, marginBottom: '8px' }}>Selection Rounds</h3>
-              <ol style={{ display: 'flex', flexDirection: 'column', gap: '6px', paddingLeft: '18px', listStyle: 'decimal', fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)' }}>
-                {drive.rounds.map((round) => (
-                  <li key={round}>{round}</li>
+              <h3 style={{ fontSize: 'var(--text-sm)', fontWeight: 700, marginBottom: '10px' }}>Selection Rounds</h3>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
+                {drive.rounds.map((round, idx) => (
+                  <div key={round} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        padding: '4px 10px',
+                        borderRadius: 'var(--radius-md)',
+                        border: '1px solid var(--color-border)',
+                        backgroundColor: 'var(--color-surface-hover)',
+                        fontSize: 'var(--text-xs)',
+                        fontWeight: 500,
+                        color: 'var(--color-text)',
+                      }}
+                    >
+                      <span
+                        className="tabular-nums"
+                        style={{
+                          width: '16px',
+                          height: '16px',
+                          borderRadius: 'var(--radius-full)',
+                          backgroundColor: 'var(--color-accent-soft)',
+                          color: 'var(--color-accent)',
+                          fontSize: '0.6875rem',
+                          fontWeight: 700,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        {idx + 1}
+                      </span>
+                      {round}
+                    </span>
+                    {idx < drive.rounds.length - 1 && (
+                      <span style={{ color: 'var(--color-text-subtle)', fontSize: 'var(--text-xs)' }} aria-hidden="true">→</span>
+                    )}
+                  </div>
                 ))}
-              </ol>
+              </div>
             </div>
           </div>
         </section>

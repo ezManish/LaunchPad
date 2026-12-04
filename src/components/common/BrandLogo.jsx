@@ -48,18 +48,8 @@ export default function BrandLogo({ showWordmark = true, dark = true, size = 30 
 
       {showWordmark && (
         <div className="brand-wordmark">
-          <span
-            className="brand-title"
-            style={{ color: dark ? '#FFFFFF' : '#0F1D32' }}
-          >
-            LAUNCHPAD
-          </span>
-          <span
-            className="brand-subtitle"
-            style={{ color: dark ? '#93C5FD' : '#6B7280' }}
-          >
-            Campus Placement
-          </span>
+          <span className="brand-title">LAUNCHPAD</span>
+          <span className="brand-subtitle">Campus Placement</span>
         </div>
       )}
     </div>

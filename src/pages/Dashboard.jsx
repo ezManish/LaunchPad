@@ -15,6 +15,7 @@ import { ELIGIBILITY_STATUS } from '../utils/eligibility';
 import { formatDate, getDaysRemaining } from '../utils/formatting';
 import CompanyMark from '../components/common/CompanyMark';
 import { ApplicationStatusBadge, EligibilityBadge } from '../components/common/StatusBadge';
+import { ReadinessRing } from '../assets/MinimalAssets';
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -107,28 +108,22 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Unified 4-Column Metric Strip with Purposeful Color Accents */}
+      {/* Unified 4-Column Metric Strip */}
       <section className="metric-strip" aria-label="Key placement metrics">
-        <div className="metric-cell" style={{ borderTop: '3px solid var(--color-accent)' }}>
-          <div className="metric-label">
-            <span>Eligible Opportunities</span>
-          </div>
+        <div className="metric-cell">
+          <div className="metric-label">Eligible Opportunities</div>
           <div className="metric-value" style={{ color: 'var(--color-accent)' }}>{eligibleDrivesCount}</div>
           <div className="metric-sub">of {openDrives.length} open drives</div>
         </div>
 
-        <div className="metric-cell" style={{ borderTop: '3px solid #6366f1' }}>
-          <div className="metric-label">
-            <span>Submitted Applications</span>
-          </div>
+        <div className="metric-cell">
+          <div className="metric-label">Submitted Applications</div>
           <div className="metric-value">{applications.length}</div>
           <div className="metric-sub">{activePipelineCount} in active rounds</div>
         </div>
 
-        <div className="metric-cell" style={{ borderTop: '3px solid var(--color-teal)' }}>
-          <div className="metric-label">
-            <span>Selection Status</span>
-          </div>
+        <div className="metric-cell">
+          <div className="metric-label">Selection Status</div>
           <div className="metric-value" style={{ color: selectedCount > 0 ? 'var(--color-success)' : 'var(--color-text)' }}>
             {selectedCount > 0 ? `${selectedCount} Offer` : 'In Progress'}
           </div>
@@ -137,26 +132,19 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="metric-cell" style={{ borderTop: '3px solid #f59e0b' }}>
-          <div className="metric-label">
-            <span>Profile Readiness</span>
-            <span className="tabular-nums" style={{ fontWeight: 600, color: 'var(--color-text)' }}>
+        <div className="metric-cell" style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
+          <div>
+            <div className="metric-label">Profile Readiness</div>
+            <div className="metric-value" style={{ marginTop: '4px' }}>
               {profileCompletion.percentage}%
-            </span>
-          </div>
-          <div style={{ marginTop: '6px' }}>
-            <div className="progress-track">
-              <div
-                className="progress-fill"
-                style={{ width: `${profileCompletion.percentage}%` }}
-              />
+            </div>
+            <div className="metric-sub" style={{ marginTop: '4px' }}>
+              {profileCompletion.percentage === 100
+                ? 'All fields complete'
+                : `${profileCompletion.pendingItems.length} item(s) pending`}
             </div>
           </div>
-          <div className="metric-sub" style={{ marginTop: '4px' }}>
-            {profileCompletion.percentage === 100
-              ? 'All placement fields complete'
-              : `${profileCompletion.pendingItems.length} item(s) pending`}
-          </div>
+          <ReadinessRing percentage={profileCompletion.percentage} size={46} />
         </div>
       </section>
 

@@ -43,25 +43,25 @@ export default function Analytics() {
 
       {/* Unified Metric Strip */}
       <section className="metric-strip" aria-label="Campus placement summary">
-        <div className="metric-cell" style={{ borderTop: '3px solid var(--color-primary)' }}>
+        <div className="metric-cell">
           <div className="metric-label">Registered Students</div>
           <div className="metric-value">{overview.totalRegisteredStudents}</div>
           <div className="metric-sub">{overview.totalPlacedStudents} placed</div>
         </div>
 
-        <div className="metric-cell" style={{ borderTop: '3px solid var(--color-teal)' }}>
+        <div className="metric-cell">
           <div className="metric-label">Placement Rate</div>
           <div className="metric-value" style={{ color: 'var(--color-teal)' }}>{overview.placementRate}%</div>
           <div className="metric-sub">Across 5 departments</div>
         </div>
 
-        <div className="metric-cell" style={{ borderTop: '3px solid var(--color-accent)' }}>
+        <div className="metric-cell">
           <div className="metric-label">Highest Package</div>
           <div className="metric-value" style={{ color: 'var(--color-accent)' }}>{overview.highestPackage} LPA</div>
           <div className="metric-sub">Avg {overview.averagePackage} LPA • Med {overview.medianPackage} LPA</div>
         </div>
 
-        <div className="metric-cell" style={{ borderTop: '3px solid #f59e0b' }}>
+        <div className="metric-cell">
           <div className="metric-label">Recruiting Companies</div>
           <div className="metric-value">{overview.totalRecruitingCompanies}</div>
           <div className="metric-sub">Active campus recruiters</div>

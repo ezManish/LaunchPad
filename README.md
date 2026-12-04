@@ -4,6 +4,8 @@
 
 Launchpad is a campus placement and career management web application built for college students to manage their placement profiles, verify drive eligibility in real time, submit applications, and monitor recruitment milestones.
 
+**Live Demo:** https://ezmanish.github.io/LaunchPad/
+
 ---
 
 ## Key Features
